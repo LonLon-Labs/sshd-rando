@@ -173,6 +173,22 @@ class Settings:
             layout.insertWidget(index if index >= 0 else layout.count(), sailcloth_widget)
             self.ui.setting_start_with_sailcloth = sailcloth_widget
 
+        # Item Textbox Mode dropdown (Off / Rupees / All Filler Items / All Non-Important /
+        # All), placed right after the Start with Loftwing one
+        if not hasattr(self.ui, "setting_item_textbox_mode"):
+            textbox_label = QLabel(self.ui.other_settings_group_box)
+            textbox_label.setObjectName("item_textbox_mode_label")
+            textbox_label.setText("Item Textbox Mode")
+            textbox_widget = QComboBox(self.ui.other_settings_group_box)
+            textbox_widget.setObjectName("setting_item_textbox_mode")
+            layout = self.ui.verticalLayout_32
+            index = layout.indexOf(self.ui.setting_randomize_loftwing)
+            insert_at = index + 1 if index >= 0 else layout.count()
+            layout.insertWidget(insert_at, textbox_label)
+            layout.insertWidget(insert_at + 1, textbox_widget)
+            self.ui.item_textbox_mode_label = textbox_label
+            self.ui.setting_item_textbox_mode = textbox_widget
+
         # Init seed
         self.seed_line_edit: QLineEdit = self.ui.seed_line_edit
         self.seed_line_edit.setText(self.config.seed)

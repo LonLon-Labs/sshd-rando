@@ -390,6 +390,28 @@ def _export_hint_settings(game_settings: dict, settings: dict) -> None:
         game_settings[name] = bool(value)
 
 
+# ── Item textbox mode ─────────────────────────────────────────────────
+# Which items skip their textbox. Read by the apworld and written into the game
+# config. The order matches the Item Textbox Mode dropdown in settings_list.yaml.
+ITEM_TEXTBOX_MODE_OPTIONS = (
+    "off",
+    "rupees",
+    "all_filler",
+    "all_non_important",
+    "all",
+)
+ITEM_TEXTBOX_MODE_FALLBACK = "all_filler"
+
+
+def _export_item_textbox_mode(game_settings: dict, settings: dict) -> None:
+    """Write item_textbox_mode into the YAML, falling back to the default if unset or invalid."""
+    setting = settings.get("item_textbox_mode")
+    value = getattr(setting, "value", None) if setting is not None else None
+    if value not in ITEM_TEXTBOX_MODE_OPTIONS:
+        value = ITEM_TEXTBOX_MODE_FALLBACK
+    game_settings["item_textbox_mode"] = value
+
+
 def generate_yaml(
     config: Config,
     ap_settings: dict,
@@ -464,8 +486,10 @@ def generate_yaml(
         game_settings["no_spoiler_log"] = not config.generate_spoiler_log
 
         _export_hint_settings(game_settings, setting_map.settings)
+        _export_item_textbox_mode(game_settings, setting_map.settings)
     else:
         _export_hint_settings(game_settings, {})
+        _export_item_textbox_mode(game_settings, {})
 
     # ── Other mods ────────────────────────────────────────────────────
     # The mods ticked in the Advanced tab. The names are folders inside the

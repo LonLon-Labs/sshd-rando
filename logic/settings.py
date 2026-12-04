@@ -2,6 +2,7 @@ from collections import Counter, OrderedDict
 import yaml
 import random
 import logging
+import re
 from filepathconstants import SETTINGS_LIST_PATH
 
 from gui.dialogs.dialog_header import print_progress_text
@@ -231,7 +232,7 @@ def get_all_settings_info() -> dict[str, SettingInfo]:
                 pretty_options = []
                 for pretty_option in setting_node["pretty_options"]:
                     # If a range is being specified, add everything in the range
-                    if "-" in pretty_option:
+                    if re.fullmatch(r"\d+-\d+", pretty_option.strip()):
                         lower_bound, upper_bound = [
                             int(bound) for bound in pretty_option.split("-")
                         ]
@@ -249,7 +250,7 @@ def get_all_settings_info() -> dict[str, SettingInfo]:
                         option_names = option_name.split("/")
                         for op in option_names:
                             # If a range is being specified, add everything in the range
-                            if "-" in op:
+                            if re.fullmatch(r"\d+-\d+", op.strip()):
                                 lower_bound, upper_bound = [
                                     int(bound) for bound in op.split("-")
                                 ]
