@@ -567,6 +567,11 @@ def generate_yaml(
     cheat_keys = [k for k in ap_settings if k.startswith("cheat_")]
     for key in cheat_keys:
         game_settings[key] = ap_settings[key]
+    # Tornadoes Don't Spawn is always written as an explicit bool, so the YAML has the
+    # key even when the AP tab settings were saved before this cheat existed.
+    game_settings["cheat_no_tornado_spawn"] = bool(
+        ap_settings.get("cheat_no_tornado_spawn", False)
+    )
 
     out["Skyward Sword HD"] = game_settings
 

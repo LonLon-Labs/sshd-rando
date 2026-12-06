@@ -70,6 +70,7 @@ AP_DEFAULTS = {
     "cheat_infinite_loftwing": False,
     "cheat_no_electric_stun": False,
     "cheat_no_enemy_damage": False,
+    "cheat_no_tornado_spawn": False,
     "cheat_infinite_silent_realm_time": False,
     "cheat_speed_multiplier": 10,
     "demise_count": 1,
@@ -497,6 +498,11 @@ class Archipelago:
                 "cheat_no_enemy_damage",
                 "No Enemy Damage",
                 "Enemies are unable to hit link.",
+            ),
+            (
+                "cheat_no_tornado_spawn",
+                "Tornadoes Don't Spawn",
+                "Tornadoes no longer spawn in the sky. Tornadoes already on screen are not removed.",
             ),
             (
                 "cheat_infinite_silent_realm_time",
