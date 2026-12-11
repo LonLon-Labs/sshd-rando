@@ -47,6 +47,8 @@ _RANDO_TO_YAML = {
 _SKIP_SETTINGS = {
     "skip_demise",
     "goal_requirement",  # Replaced by individual require_* toggles in AP settings
+    # Derived by the APWorld from required_triforce_pieces / require_triforce_pieces
+    "triforce_door_pieces",
 }
 
 # Settings that use on/off in sshd-rando but true/false in the YAML
@@ -134,6 +136,7 @@ _BOOL_SETTINGS = {
     "logic_stuttersprint",
     "logic_precise_beetle",
     "logic_bomb_throws",
+    "logic_precise_falls",
     "logic_faron_woods_with_groosenator",
     "logic_itemless_first_timeshift_stone",
     "logic_stamina_potion_through_sink_sand",
@@ -444,10 +447,8 @@ def generate_yaml(
     # ── Extract path ──────────────────────────────────────────────────
     game_settings["extract_path"] = ap_settings.get("extract_path", "")
 
-    # ── Config method: leave config_yaml_path and setting_string blank ─
-    game_settings["config_yaml_path"] = ""
-    game_settings["setting_string"] = ""
-    # Leave blank so the AP world assigns the seed during generation.
+    # ── Config method: the AP world has no config.yaml / setting string options ─
+    # Leave the seed blank so the AP world assigns the seed during generation.
     game_settings["sshdr_seed"] = ""
 
     # ── Randomizer settings ───────────────────────────────────────────
